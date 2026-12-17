@@ -1,0 +1,80 @@
+name: alezak-celulares
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: drupal
+      MARIADB_USER: drupal
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Run setup.sh}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Run setup.sh}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks: [private]
+  drupal:
+    build: ./drupal
+    restart: unless-stopped
+    environment:
+      DB_PASSWORD: ${DB_PASSWORD}
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.invalid}
+      STORE_HOST: ${STORE_HOST:-http://localhost}
+      N8N_WEBHOOK_URL: http://n8n:5678/webhook/alezak-celulares-chat
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - drupal_default:/opt/drupal/web/sites/default
+      - ./scripts:/opt/drupal/project-scripts:ro
+    networks: [private, front]
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:3.6.6
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      N8N_SECURE_COOKIE: "false"
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+      GENERIC_TIMEZONE: America/Lima
+      TZ: America/Lima
+      EXECUTIONS_DATA_SAVE_ON_SUCCESS: none
+      EXECUTIONS_DATA_PRUNE: "true"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./n8n:/workflows:ro
+    networks: [private]
+  edge:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      STORE_HOST: ${STORE_HOST:-http://localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [drupal]
+    networks: [front]
+networks:
+  private:
+  front:
+volumes:
+  db_data:
+  drupal_default:
+  n8n_data:
+  caddy_data:
+  caddy_config:

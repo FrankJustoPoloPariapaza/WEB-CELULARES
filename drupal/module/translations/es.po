@@ -1,0 +1,923 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: ALEZAK 5\n"
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Home"
+msgstr "Inicio"
+
+
+msgid "Log in"
+msgstr "Iniciar sesión"
+
+
+msgid "Log out"
+msgstr "Cerrar sesión"
+
+
+msgid "Login"
+msgstr "Iniciar sesión"
+
+
+msgid "Log in or register"
+msgstr "Ingresar o registrarse"
+
+
+msgid "Register"
+msgstr "Registrarse"
+
+
+msgid "Create new account"
+msgstr "Crear cuenta"
+
+
+msgid "Create account"
+msgstr "Crear cuenta"
+
+
+msgid "My account"
+msgstr "Mi cuenta"
+
+
+msgid "Account"
+msgstr "Cuenta"
+
+
+msgid "Username"
+msgstr "Nombre de usuario"
+
+
+msgid "Password"
+msgstr "Contraseña"
+
+
+msgid "Confirm password"
+msgstr "Confirmar contraseña"
+
+
+msgid "Email"
+msgstr "Correo electrónico"
+
+
+msgid "Email address"
+msgstr "Correo electrónico"
+
+
+msgid "E-mail address"
+msgstr "Correo electrónico"
+
+
+msgid "Request new password"
+msgstr "Solicitar nueva contraseña"
+
+
+msgid "Reset your password"
+msgstr "Restablecer contraseña"
+
+
+msgid "Forgot password?"
+msgstr "¿Olvidaste tu contraseña?"
+
+
+msgid "Password reset"
+msgstr "Recuperación de contraseña"
+
+
+msgid "Welcome"
+msgstr "Bienvenido"
+
+
+msgid "View"
+msgstr "Ver"
+
+
+msgid "Edit"
+msgstr "Editar"
+
+
+msgid "Delete"
+msgstr "Eliminar"
+
+
+msgid "Save"
+msgstr "Guardar"
+
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+
+msgid "Submit"
+msgstr "Enviar"
+
+
+msgid "Continue"
+msgstr "Continuar"
+
+
+msgid "Back"
+msgstr "Volver"
+
+
+msgid "Next"
+msgstr "Siguiente"
+
+
+msgid "Previous"
+msgstr "Anterior"
+
+
+msgid "Search"
+msgstr "Buscar"
+
+
+msgid "Apply"
+msgstr "Aplicar"
+
+
+msgid "Reset"
+msgstr "Restablecer"
+
+
+msgid "Operations"
+msgstr "Acciones"
+
+
+msgid "Status"
+msgstr "Estado"
+
+
+msgid "Title"
+msgstr "Título"
+
+
+msgid "Name"
+msgstr "Nombre"
+
+
+msgid "Published"
+msgstr "Publicado"
+
+
+msgid "Unpublished"
+msgstr "No publicado"
+
+
+msgid "Active"
+msgstr "Activo"
+
+
+msgid "Disabled"
+msgstr "Desactivado"
+
+
+msgid "Enabled"
+msgstr "Habilitado"
+
+
+msgid "Price"
+msgstr "Precio"
+
+
+msgid "Quantity"
+msgstr "Cantidad"
+
+
+msgid "Unit price"
+msgstr "Precio unitario"
+
+
+msgid "Product"
+msgstr "Producto"
+
+
+msgid "Products"
+msgstr "Productos"
+
+
+msgid "Product variations"
+msgstr "Variaciones de producto"
+
+
+msgid "Variation"
+msgstr "Variación"
+
+
+msgid "Total"
+msgstr "Total"
+
+
+msgid "Subtotal"
+msgstr "Subtotal"
+
+
+msgid "Order total"
+msgstr "Total del pedido"
+
+
+msgid "Order summary"
+msgstr "Resumen del pedido"
+
+
+msgid "Order information"
+msgstr "Información del pedido"
+
+
+msgid "Order"
+msgstr "Pedido"
+
+
+msgid "Orders"
+msgstr "Pedidos"
+
+
+msgid "Order number"
+msgstr "Número de pedido"
+
+
+msgid "Order ID"
+msgstr "ID del pedido"
+
+
+msgid "Order type"
+msgstr "Tipo de pedido"
+
+
+msgid "Order types"
+msgstr "Tipos de pedido"
+
+
+msgid "Order items"
+msgstr "Artículos del pedido"
+
+
+msgid "Order date"
+msgstr "Fecha del pedido"
+
+
+msgid "Order status"
+msgstr "Estado del pedido"
+
+
+msgid "Create order"
+msgstr "Crear pedido"
+
+
+msgid "View order"
+msgstr "Ver pedido"
+
+
+msgid "Shopping cart"
+msgstr "Carrito de compras"
+
+
+msgid "Cart"
+msgstr "Carrito"
+
+
+msgid "Your shopping cart is empty."
+msgstr "Tu carrito está vacío."
+
+
+msgid "Your cart is empty."
+msgstr "Tu carrito está vacío."
+
+
+msgid "Add to cart"
+msgstr "Agregar al carrito"
+
+
+msgid "Update cart"
+msgstr "Actualizar carrito"
+
+
+msgid "Remove"
+msgstr "Eliminar"
+
+
+msgid "Remove button"
+msgstr "Eliminar"
+
+
+msgid "Checkout"
+msgstr "Finalizar compra"
+
+
+msgid "Continue to checkout"
+msgstr "Continuar con la compra"
+
+
+msgid "Proceed to checkout"
+msgstr "Continuar con la compra"
+
+
+msgid "Continue to review"
+msgstr "Revisar pedido"
+
+
+msgid "Continue to payment"
+msgstr "Continuar al pago"
+
+
+msgid "Pay and complete purchase"
+msgstr "Pagar y finalizar compra"
+
+
+msgid "Complete checkout"
+msgstr "Finalizar pedido"
+
+
+msgid "Complete order"
+msgstr "Completar pedido"
+
+
+msgid "Place order"
+msgstr "Realizar pedido"
+
+
+msgid "Review order"
+msgstr "Revisar pedido"
+
+
+msgid "Review"
+msgstr "Revisión"
+
+
+msgid "Payment"
+msgstr "Pago"
+
+
+msgid "Payments"
+msgstr "Pagos"
+
+
+msgid "Payment information"
+msgstr "Información de pago"
+
+
+msgid "Payment method"
+msgstr "Método de pago"
+
+
+msgid "Payment methods"
+msgstr "Métodos de pago"
+
+
+msgid "Payment gateway"
+msgstr "Pasarela de pago"
+
+
+msgid "Payment gateways"
+msgstr "Pasarelas de pago"
+
+
+msgid "Payment details"
+msgstr "Datos de pago"
+
+
+msgid "Payment amount"
+msgstr "Importe del pago"
+
+
+msgid "Amount"
+msgstr "Importe"
+
+
+msgid "Billing information"
+msgstr "Información de facturación"
+
+
+msgid "Billing address"
+msgstr "Dirección de facturación"
+
+
+msgid "Address"
+msgstr "Dirección"
+
+
+msgid "Address line 1"
+msgstr "Dirección"
+
+
+msgid "Address line 2"
+msgstr "Referencia adicional"
+
+
+msgid "Postal code"
+msgstr "Código postal"
+
+
+msgid "Country"
+msgstr "País"
+
+
+msgid "City"
+msgstr "Ciudad"
+
+
+msgid "State"
+msgstr "Estado"
+
+
+msgid "First name"
+msgstr "Nombres"
+
+
+msgid "Last name"
+msgstr "Apellidos"
+
+
+msgid "Contact information"
+msgstr "Información de contacto"
+
+
+msgid "Contact email"
+msgstr "Correo de contacto"
+
+
+msgid "Continue as Guest"
+msgstr "Continuar como invitado"
+
+
+msgid "Continue as guest"
+msgstr "Continuar como invitado"
+
+
+msgid "Guest checkout"
+msgstr "Compra como invitado"
+
+
+msgid "Guest"
+msgstr "Invitado"
+
+
+msgid "Complete"
+msgstr "Completado"
+
+
+msgid "Completed"
+msgstr "Completado"
+
+
+msgid "Draft"
+msgstr "Borrador"
+
+
+msgid "Pending"
+msgstr "Pendiente"
+
+
+msgid "Canceled"
+msgstr "Cancelado"
+
+
+msgid "Fulfillment"
+msgstr "Preparación"
+
+
+msgid "Validation"
+msgstr "Validación"
+
+
+msgid "Placed"
+msgstr "Registrado"
+
+
+msgid "Placed on"
+msgstr "Fecha de registro"
+
+
+msgid "Total paid"
+msgstr "Total pagado"
+
+
+msgid "Balance"
+msgstr "Saldo"
+
+
+msgid "Credit card"
+msgstr "Tarjeta de crédito"
+
+
+msgid "Debit card"
+msgstr "Tarjeta de débito"
+
+
+msgid "Manual"
+msgstr "Manual"
+
+
+msgid "Test"
+msgstr "Prueba"
+
+
+msgid "Configuration"
+msgstr "Configuración"
+
+
+msgid "People"
+msgstr "Personas"
+
+
+msgid "Users"
+msgstr "Usuarios"
+
+
+msgid "User"
+msgstr "Usuario"
+
+
+msgid "Customer"
+msgstr "Cliente"
+
+
+msgid "Customers"
+msgstr "Clientes"
+
+
+msgid "Commerce"
+msgstr "Comercio"
+
+
+msgid "Store"
+msgstr "Tienda"
+
+
+msgid "Stores"
+msgstr "Tiendas"
+
+
+msgid "Manage"
+msgstr "Administrar"
+
+
+msgid "Administration"
+msgstr "Administración"
+
+
+msgid "Dashboard"
+msgstr "Panel de control"
+
+
+msgid "Content"
+msgstr "Contenido"
+
+
+msgid "Structure"
+msgstr "Estructura"
+
+
+msgid "Appearance"
+msgstr "Apariencia"
+
+
+msgid "Extend"
+msgstr "Extender"
+
+
+msgid "Reports"
+msgstr "Informes"
+
+
+msgid "Help"
+msgstr "Ayuda"
+
+
+msgid "Permissions"
+msgstr "Permisos"
+
+
+msgid "Roles"
+msgstr "Roles"
+
+
+msgid "All"
+msgstr "Todos"
+
+
+msgid "No results"
+msgstr "Sin resultados"
+
+
+msgid "No orders available."
+msgstr "No hay pedidos disponibles."
+
+
+msgid "No results found."
+msgstr "No se encontraron resultados."
+
+
+msgid "Items"
+msgstr "Artículos"
+
+
+msgid "Date"
+msgstr "Fecha"
+
+
+msgid "Created"
+msgstr "Creado"
+
+
+msgid "Updated"
+msgstr "Actualizado"
+
+
+msgid "Revenue"
+msgstr "Ingresos"
+
+
+msgid "New"
+msgstr "Nuevo"
+
+
+msgid "Yes"
+msgstr "Sí"
+
+
+msgid "No"
+msgstr "No"
+
+
+msgid "Default"
+msgstr "Predeterminado"
+
+
+msgid "Select"
+msgstr "Seleccionar"
+
+
+msgid "Available"
+msgstr "Disponible"
+
+
+msgid "Not available"
+msgstr "No disponible"
+
+
+msgid "Actions"
+msgstr "Acciones"
+
+
+msgid "Thank you for your order!"
+msgstr "¡Gracias por tu pedido!"
+
+
+msgid "Thank you for your purchase!"
+msgstr "¡Gracias por tu compra!"
+
+
+msgid "Your order has been placed."
+msgstr "Tu pedido ha sido registrado."
+
+
+msgid "The order has been placed."
+msgstr "El pedido ha sido registrado."
+
+
+msgid "Order placed"
+msgstr "Pedido registrado"
+
+
+msgid "Your order number is @number."
+msgstr "Tu número de pedido es @number."
+
+
+msgid "An account already exists with that email address."
+msgstr "Ya existe una cuenta con ese correo electrónico."
+
+
+msgid "Loading..."
+msgstr "Cargando…"
+
+
+msgid "Continue shopping"
+msgstr "Continuar comprando"
+
+
+msgid "View cart"
+msgstr "Ver carrito"
+
+
+msgid "Checkout complete"
+msgstr "Compra finalizada"
+
+
+msgid "Checkout flow"
+msgstr "Flujo de compra"
+
+
+msgid "Checkout flows"
+msgstr "Flujos de compra"
+
+
+msgid "Information"
+msgstr "Información"
+
+
+msgid "Payment received"
+msgstr "Pago recibido"
+
+
+msgid "Payment pending"
+msgstr "Pago pendiente"
+
+
+msgid "Billing country"
+msgstr "País de facturación"
+
+
+msgid "Confirm email"
+msgstr "Confirmar correo"
+
+
+msgid "Order confirmation"
+msgstr "Confirmación del pedido"
+
+
+msgid "No items selected."
+msgstr "No hay artículos seleccionados."
+
+
+msgid "Save and continue"
+msgstr "Guardar y continuar"
+
+
+msgid "Country code"
+msgstr "Código de país"
+
+
+msgid "Administrative area"
+msgstr "Departamento"
+
+
+msgid "Locality"
+msgstr "Localidad"
+
+
+msgid "Phone number"
+msgstr "Teléfono"
+
+
+msgid "Confirm"
+msgstr "Confirmar"
+
+
+msgid "Remove item"
+msgstr "Eliminar artículo"
+
+
+msgid "Add product"
+msgstr "Agregar producto"
+
+
+msgid "Add product variation"
+msgstr "Agregar variación"
+
+
+msgid "Payment instructions"
+msgstr "Instrucciones de pago"
+
+
+msgid "Order receipt"
+msgstr "Comprobante del pedido"
+
+
+msgid "Total price"
+msgstr "Precio total"
+
+
+msgid "Back to cart"
+msgstr "Volver al carrito"
+
+
+msgid "Review your order"
+msgstr "Revisa tu pedido"
+
+
+msgid "Order completed"
+msgstr "Pedido completado"
+
+
+msgid "No orders found."
+msgstr "No se encontraron pedidos."
+
+msgid "Order details"
+msgstr "Detalles del pedido"
+
+msgid "Your order number is @order_number."
+msgstr "Tu número de pedido es @order_number."
+
+msgid "Your order number is @order_number"
+msgstr "Tu número de pedido es @order_number"
+
+msgid "Your order has been placed successfully."
+msgstr "Tu pedido ha sido registrado correctamente."
+
+msgid "Checkout completion"
+msgstr "Confirmación del pedido"
+
+msgid "Billing profile"
+msgstr "Datos de facturación"
+
+msgid "Payment method selection"
+msgstr "Seleccionar método de pago"
+
+msgid "Payment processing"
+msgstr "Procesando pago"
+
+msgid "Payment method information"
+msgstr "Información de pago"
+
+msgid "Order information and payment"
+msgstr "Información del pedido y pago"
+
+msgid "Recalculate"
+msgstr "Recalcular"
+
+msgid "There are no products in your shopping cart."
+msgstr "Tu carrito está vacío."
+
+msgid "Your shopping cart has been updated."
+msgstr "Tu carrito se ha actualizado."
+
+msgid "Cart updated."
+msgstr "Carrito actualizado."
+
+msgid "@entity added to <a href=\":url\">your cart</a>."
+msgstr "@entity añadido a <a href=\":url\">tu carrito</a>."
+
+msgid "The order item has been removed."
+msgstr "Se eliminó el producto."
+
+msgid "Remove from cart"
+msgstr "Eliminar del carrito"
+
+msgid "Order item"
+msgstr "Artículo del pedido"
+
+msgid "Product title"
+msgstr "Nombre del producto"
+
+msgid "Order #@number"
+msgstr "Pedido n.º @number"
+
+msgid "Order #@order_number"
+msgstr "Pedido n.º @order_number"
+
+msgid "Go back"
+msgstr "Regresar"
+
+msgid "Checkout as guest"
+msgstr "Comprar como invitado"
+
+msgid "Complete purchase"
+msgstr "Finalizar compra"
+
+msgid "Invalid email address."
+msgstr "Correo electrónico no válido."
+
+msgid "The email address %mail is not valid."
+msgstr "El correo electrónico %mail no es válido."
+
+msgid "@name field is required."
+msgstr "El campo @name es obligatorio."
+
+msgid "The website encountered an unexpected error. Please try again later."
+msgstr "Se produjo un error inesperado. Inténtalo nuevamente."
+
+msgid "View your order"
+msgstr "Ver tu pedido"
+
+msgid "Return to the front page"
+msgstr "Volver al inicio"
+
+msgid "Edit quantity"
+msgstr "Editar cantidad"
+
+msgid "Payment process"
+msgstr "Procesamiento del pago"
+
+msgid "Your payment has been received."
+msgstr "Tu pago de prueba ha sido registrado."
+
+msgid "Your order is complete!"
+msgstr "¡Tu pedido está registrado!"
+
+msgid "Thank you for your order."
+msgstr "¡Gracias por tu pedido!"
+
+msgid "Order total:"
+msgstr "Total del pedido:"
+
+msgid "Price:"
+msgstr "Precio:"
+
+msgid "Quantity:"
+msgstr "Cantidad:"
+
+msgid "This field is required."
+msgstr "Este campo es obligatorio."

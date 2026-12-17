@@ -1,0 +1,41 @@
+<a class="skip-link" href="#main-content">Ir al contenido</a>
+<div class="retail-topline"><div>Tienda de demostración · Perú · Sin cobros reales</div><div><a href="{{ path('alezak_shop.store') }}#catalogo">Catálogo</a><button type="button" data-chat-open>Ayuda</button>{% if alezak_sales_access %}<a href="{{ path('alezak_shop.sales') }}">Panel de ventas</a>{% endif %}</div></div>
+<header class="site-header retail-header">
+  <div class="retail-nav">
+    <a class="wordmark" href="{{ path('alezak_shop.store') }}"><span class="logo-symbol">A</span><span>ALEZAK<small> CELULARES</small></span></a>
+    <form class="retail-global-search" action="{{ path('alezak_shop.store') }}" method="get"><label class="visually-hidden" for="global-search">Buscar en el catálogo</label><input name="q" id="global-search" type="search" placeholder="Busca por modelo, marca o memoria…" maxlength="100"><button type="submit">Buscar</button></form>
+    <div class="retail-nav-actions"><a href="{{ path('alezak_shop.store') }}#ayuda-compra" class="retail-account"><span aria-hidden="true">?</span><div><small>Información</small><b>Cómo comprar</b></div></a><a class="retail-cart" href="{{ path('commerce_cart.page') }}"><span aria-hidden="true">🛒</span><div><small>Mi compra</small><b>Carrito</b></div></a></div>
+  </div>
+  <nav class="retail-subnav" aria-label="Categorías de productos">
+    <a href="{{ path('alezak_shop.store') }}#catalogo" class="retail-all">Todos los celulares</a>
+    <a href="{{ path('alezak_shop.store') }}?brand=Samsung#catalogo">Samsung</a>
+    <a href="{{ path('alezak_shop.store') }}?brand=Xiaomi#catalogo">Xiaomi</a>
+    <a href="{{ path('alezak_shop.store') }}?brand=Apple#catalogo">Apple</a>
+    <a href="{{ path('alezak_shop.store') }}?brand=Motorola#catalogo">Motorola</a>
+    <a href="{{ path('alezak_shop.store') }}?brand=HONOR#catalogo">HONOR</a>
+    <button type="button" data-chat-open>Asesor de compra</button>
+  </nav>
+</header>
+<div class="site-body">
+  {% if page.highlighted %}<div class="messages-wrap">{{ page.highlighted }}</div>{% endif %}
+  {% if page.breadcrumb %}{{ page.breadcrumb }}{% endif %}
+  {% if page.help %}{{ page.help }}{% endif %}
+  <main id="main-content" class="{{ alezak_purchase_screen ? 'retail-purchase' : '' }}">
+    {% if alezak_purchase_screen %}<div class="retail-purchase-steps"><a href="{{ path('alezak_shop.store') }}#catalogo">Catálogo</a><span>›</span><a href="{{ path('commerce_cart.page') }}">Carrito</a><span>›</span><span>Finalizar pedido</span></div><div class="az-cart-notice"><strong>Compra sin cuenta.</strong> Revisa tus productos y confirma el pedido con una tarjeta de prueba. No se cobra dinero real.</div>{% endif %}
+    {% if alezak_cart_details %}{{ alezak_cart_details }}{% endif %}
+    {{ page.content }}
+    {% if alezak_purchase_screen %}<p><a class="retail-details az-continue" href="{{ path('alezak_shop.store') }}#catalogo">← Seguir comprando</a></p>{% endif %}
+  </main>
+</div>
+<footer class="site-footer"><div><a class="wordmark footer-logo" href="{{ path('alezak_shop.store') }}"><span class="logo-symbol">A</span>ALEZAK</a><p>Celulares y tecnología.</p></div><div><b>Catálogo</b><a href="{{ path('alezak_shop.store') }}#catalogo">Ver celulares</a><a href="{{ path('commerce_cart.page') }}">Mi carrito</a></div><div><b>Atención</b><button type="button" data-chat-open>Asistente en línea</button><a href="{{ path('alezak_shop.store') }}#ayuda-compra">Información de compra</a></div><div><b>Información</b><p>Perú · Tienda demostrativa</p><p>Precios e imágenes ilustrativos.</p></div></footer>
+<div class="chat-widget">
+  <button type="button" id="chat-launcher" aria-controls="chat-panel" aria-expanded="false" aria-label="Abrir asistente">✦ <span>Asistente</span></button>
+  <section id="chat-panel" hidden aria-label="Asistente de compra">
+    <header><div><strong>ALEZAK Asistente</strong><small>Consulta nuestro catálogo</small></div><button id="chat-close" type="button" aria-label="Cerrar">×</button></header>
+    <div id="chat-messages" role="log" aria-live="polite"><p class="bot-msg">¡Hola! Soy el asistente de ALEZAK. ¿Buscas un celular por marca o presupuesto?</p></div>
+    <div class="chat-suggestions"><button type="button" data-message="Celulares hasta 1000 soles">Hasta S/ 1,000</button><button type="button" data-message="¿Cómo compro?">Cómo comprar</button></div>
+    <form id="chat-form" data-endpoint="{{ path('alezak_shop.chat') }}"><label class="visually-hidden" for="chat-input">Tu consulta</label><input id="chat-input" maxlength="300" required placeholder="Escribe tu consulta…" autocomplete="off"><button type="submit">Enviar</button></form>
+  </section>
+</div>
+
+{% if alezak_detail_purchase %}<dialog class="az-buy-dialog" id="az-buy-v6" aria-label="Completa tu compra"><div class="az-dialog-heading"><h2>Completa tu compra</h2><button type="button" id="az-buy-close" aria-label="Cerrar formulario">×</button></div><div class="az-buy-summary"><strong id="az-buy-name"></strong><b id="az-buy-price"></b></div>{{ alezak_detail_purchase }}</dialog>{% endif %}

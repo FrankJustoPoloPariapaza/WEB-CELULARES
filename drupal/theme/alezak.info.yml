@@ -1,0 +1,15 @@
+name: ALEZAK Celulares
+type: theme
+base theme: false
+description: Tema original responsive para tienda de celulares.
+core_version_requirement: ^11
+libraries:
+  - alezak/global
+regions:
+  header: Header
+  primary_menu: Menú
+  highlighted: Avisos
+  breadcrumb: Migas de pan
+  help: Ayuda
+  content: Contenido
+  footer: Pie de página

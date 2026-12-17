@@ -1,0 +1,56 @@
+{
+  "id": "AleZakCelChat001",
+  "name": "ALEZAK | Chatbot catálogo y compras",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "alezak-celulares-chat",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "id": "b411c075-aa64-47e6-8055-c225f3782fb1",
+      "name": "Webhook Drupal",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "7ef935c4-9fba-41d0-9990-3510b1f18c59"
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first().json;\nconst body = input.body || input;\nconst normalize = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');\nconst msg = normalize(body.message);\nconst catalog = Array.isArray(body.catalog) ? body.catalog.filter(p => p && typeof p.name === 'string' && Number.isFinite(p.number)).slice(0, 100) : [];\nconst format = p => '• ' + p.name + ' — ' + p.price + (p.specs ? ' (' + p.specs + ')' : '');\nlet reply;\nconst brands = [...new Set(catalog.map(p => p.brand).filter(Boolean))];\nconst requestedBrand = brands.find(b => msg.includes(normalize(b))) || (msg.includes('iphone') ? 'Apple' : msg.includes('redmi') || msg.includes('poco') ? 'Xiaomi' : msg.includes('moto') ? 'Motorola' : null);\nconst budget = msg.match(/(?:hasta|menos de|presupuesto(?: de)?|maximo)[\\s:s/]*([\\d.,]+)/);\nconst hasBudget = budget && Number.isFinite(Number(budget[1].replace(/[.,]/g, '')));\nconst limit = hasBudget ? Number(budget[1].replace(/[.,]/g, '')) : Infinity;\nif (/\\b(salir|adios|gracias)\\b/.test(msg)) {\n  reply = '¡Gracias por visitar ALEZAK! Si necesitas encontrar otro equipo, aquí estoy.';\n} else if (/pago|yape|plin|tarjeta|transferencia|efectivo/.test(msg) && !requestedBrand && !hasBudget) {\n  reply = 'La tienda registra el pedido con pago coordinado. No transfieras dinero hasta que la tienda confirme disponibilidad, importe y entrega. No solicitamos datos de tarjetas ni contraseñas en el chat.';\n} else if (/envio|entrega|delivery|recojo|despacho/.test(msg)) {\n  reply = 'La entrega se coordina después de registrar tu pedido. Confirma disponibilidad y costos con la tienda antes del pago.';\n} else if (/como compr|pedido|carrito|comprar|checkout/.test(msg) && !requestedBrand && !hasBudget) {\n  reply = '1. Explora el catálogo.\\n2. Selecciona «Ver equipo».\\n3. Añade el equipo al carrito.\\n4. Completa el pedido con tus datos y selecciona pago coordinado.\\n5. Espera la confirmación de la tienda.';\n} else if (/garantia|devolucion|cambio/.test(msg)) {\n  reply = 'Consulta la garantía específica del equipo y las condiciones de venta antes de pagar. No puedo garantizar plazos ni cobertura desde este chat.';\n} else {\n  let results = catalog.filter(p => (!requestedBrand || normalize(p.brand) === normalize(requestedBrand)) && p.number <= limit);\n  if (!requestedBrand && !hasBudget) {\n    const modelTokens = msg.split(/\\s+/).filter(w=>w.length>=3 && /\\d/.test(w));\n    if (modelTokens.length) results = results.filter(p => modelTokens.some(t => normalize(p.name).includes(t)));\n  }\n  if (/barato|economico|menor/.test(msg) || hasBudget) results.sort((a,b)=>a.number-b.number);\n  const wantsCatalog = requestedBrand || hasBudget || /celular|telefono|modelo|precio|catalogo|recom|barato|economico|iphone|redmi|poco|moto/.test(msg);\n  if (wantsCatalog) {\n    reply = results.length ? 'Estos equipos están publicados en nuestro catálogo:\\n' + results.slice(0,5).map(format).join('\\n') + '\\nAbre el catálogo para ver los detalles. Confirma disponibilidad antes de pagar.' : 'No encontré equipos publicados con ese criterio. Intenta otra marca o presupuesto.';\n  } else {\n    reply = '¡Hola! Puedo ayudarte a encontrar celulares por marca o presupuesto, consultar precios publicados y explicarte cómo comprar. Por ejemplo: «Samsung hasta 1500 soles».';\n  }\n}\nreturn [{json:{reply}}];\n"
+      },
+      "id": "23e0cf37-f3bb-4651-af68-b2500f156661",
+      "name": "Responder con catálogo y FAQ",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook Drupal": {
+      "main": [
+        [
+          {
+            "node": "Responder con catálogo y FAQ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "versionId": "f45293de-517d-4e3e-a99b-059ac5e7fd94",
+  "tags": []
+}

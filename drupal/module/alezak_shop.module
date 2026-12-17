@@ -1,0 +1,42 @@
+<?php
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+use Drupal\Core\Url;
+
+function alezak_shop_theme($existing, $type, $theme, $path) {
+  return [
+    'alezak_catalog' => [
+      'variables' => ['products'=>[], 'brands'=>[], 'cart_url'=>'/cart', 'hero'=>'', 'quick_form'=>[]],
+      'template' => 'alezak-catalog',
+    ],
+  ];
+}
+function alezak_shop_form_alter(array &$form, FormStateInterface $form_state, $form_id) {
+  if ($form_id === 'user_login_form') {
+    $form['name']['#title'] = t('Nombre de usuario');
+    $form['pass']['#title'] = t('Contraseña');
+    $form['actions']['submit']['#value'] = t('Iniciar sesión');
+  }
+}
+/** Product detail uses the same standalone purchase form. */
+function alezak_shop_commerce_product_view_alter(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display) {
+  if (\Drupal::routeMatch()->getRouteName() === 'entity.commerce_product.canonical' && isset($build['variations'])) {
+    $build['variations'] = [
+      '#type' => 'link', '#title' => t('Comprar ahora'),
+      '#url' => Url::fromRoute('alezak_shop.quick_buy', [], ['query'=>['producto'=>$entity->id()]]),
+      '#attributes' => ['class'=>['az-quick-buy', 'az-detail-buy', 'az-open-buy'], 'data-az-product'=>$entity->id(), 'data-az-name'=>$entity->label(), 'data-az-price'=>($entity->getDefaultVariation()?->getPrice() ? 'S/ '.number_format((float) $entity->getDefaultVariation()->getPrice()->getNumber(),2,'.',',') : '')],
+      '#weight' => 20,
+    ];
+  }
+}
+// Retained for previously cached V4/V5 form submissions until caches expire.
+function alezak_shop_go_to_cart(array &$form, FormStateInterface $form_state) {
+  $form_state->setRedirect('commerce_cart.page');
+}
+function alezak_shop_guest_validate(array &$form, FormStateInterface $form_state) {
+  $form_state->setErrorByName('', t('La tienda se actualizó. Recarga el catálogo y completa el nuevo formulario.'));
+}
+function alezak_shop_guest_submit(array &$form, FormStateInterface $form_state) {
+  $form_state->setRedirect('commerce_cart.page');
+}

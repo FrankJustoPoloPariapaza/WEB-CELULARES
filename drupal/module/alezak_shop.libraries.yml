@@ -1,0 +1,4 @@
+sales:
+  css:
+    theme:
+      css/sales.css: {}

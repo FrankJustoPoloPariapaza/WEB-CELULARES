@@ -1,0 +1,34 @@
+alezak_shop.store:
+  path: '/tienda'
+  defaults:
+    _controller: '\Drupal\alezak_shop\Controller\ShopController::store'
+    _title: 'Celulares'
+  requirements:
+    _permission: 'access content'
+alezak_shop.chat:
+  path: '/alezak/chat'
+  defaults:
+    _controller: '\Drupal\alezak_shop\Controller\ShopController::chat'
+  methods: [POST]
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: TRUE
+alezak_shop.sales:
+  path: '/admin/alezak/ventas'
+  defaults:
+    _controller: '\Drupal\alezak_shop\Controller\SalesController::dashboard'
+    _title: 'Panel de ventas ALEZAK'
+  requirements:
+    _permission: 'administer site configuration'
+  options:
+    _admin_route: TRUE
+alezak_shop.quick_buy:
+  path: '/alezak/comprar'
+  defaults:
+    _form: '\Drupal\alezak_shop\Form\QuickBuyForm'
+    _title: 'Completa tu compra'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: TRUE

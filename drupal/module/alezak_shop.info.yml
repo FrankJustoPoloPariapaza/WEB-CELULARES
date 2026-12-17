@@ -1,0 +1,11 @@
+name: ALEZAK Shop
+type: module
+description: Catálogo responsive de celulares y conexión servidor a servidor con n8n.
+package: ALEZAK
+core_version_requirement: ^11
+dependencies:
+  - commerce:commerce_product
+  - commerce:commerce_cart
+  - commerce:commerce_checkout
+  - commerce:commerce_payment
+  - drupal:image

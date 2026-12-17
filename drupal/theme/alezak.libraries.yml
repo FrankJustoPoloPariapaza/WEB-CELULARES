@@ -1,0 +1,10 @@
+global:
+  css:
+    theme:
+      css/store.css: {}
+  js:
+    js/store.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - core/drupalSettings

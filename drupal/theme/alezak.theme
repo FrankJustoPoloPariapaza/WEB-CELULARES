@@ -1,0 +1,35 @@
+<?php
+function alezak_preprocess_page(array &$variables) {
+  $route = \Drupal::routeMatch()->getRouteName();
+  $variables['alezak_purchase_screen'] = $route === 'commerce_cart.page' || str_starts_with((string) $route, 'commerce_checkout.');
+  $variables['alezak_sales_access'] = \Drupal::currentUser()->hasPermission('administer site configuration');
+  $variables['alezak_cart_details'] = [];
+  if ($route === 'commerce_cart.page') {
+    $summary = ['#type'=>'container', '#attributes'=>['class'=>['az-cart-customer']], '#cache'=>['max-age'=>0]];
+    foreach (\Drupal::service('commerce_cart.cart_provider')->getCarts() as $cart) {
+      $data = $cart->getData('alezak_demo_purchase', []);
+      if (empty($data['first_name'])) continue;
+      $gateway = ['alezak_demo_credit'=>'Tarjeta de crédito de prueba','alezak_demo_debit'=>'Tarjeta de débito de prueba'][$data['gateway'] ?? ''] ?? 'Por seleccionar';
+      $delivery = ['pickup'=>'Recojo por coordinar','delivery'=>'Envío por coordinar'][$data['delivery'] ?? ''] ?? 'Por coordinar';
+      $details = [
+        'Cliente'=>trim($data['first_name'].' '.($data['last_name'] ?? '')),
+        'Correo'=>$data['email'] ?? '',
+        'DNI de prueba'=>$data['dni'] ?? '',
+        'Pago'=>$gateway,
+        'Entrega'=>$delivery,
+      ];
+      $key = 'order_'.$cart->id();
+      $summary[$key] = ['#type'=>'container', 'title'=>['#markup'=>'<h2>Datos de tu compra</h2>'], 'data'=>['#theme'=>'item_list', '#items'=>[]]];
+      foreach ($details as $label=>$value) {
+        $summary[$key]['data']['#items'][] = ['#plain_text'=>$label.': '.$value];
+      }
+    }
+    if (count($summary) > 3) $variables['alezak_cart_details'] = $summary;
+  }
+  if ($route === 'entity.commerce_product.canonical') {
+    $product = \Drupal::routeMatch()->getParameter('commerce_product');
+    if ($product && $product->access('view')) {
+      $variables['alezak_detail_purchase'] = \Drupal::formBuilder()->getForm(\Drupal\alezak_shop\Form\QuickBuyForm::class, $product->id());
+    }
+  }
+}

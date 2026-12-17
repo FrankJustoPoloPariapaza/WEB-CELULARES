@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const logic=fs.readFileSync(path.join(__dirname,'../n8n/chat-logic.js'),'utf8');
+const workflow=JSON.parse(fs.readFileSync(path.join(__dirname,'../n8n/chatbot.json'),'utf8'));
+assert.equal(workflow.nodes[1].parameters.jsCode,logic);
+const run=new Function('$input',logic);
+const catalog=[{name:'Samsung A16',brand:'Samsung',number:649,price:'S/ 649',specs:'128 GB'},{name:'Samsung A56',brand:'Samsung',number:1599,price:'S/ 1599'},{name:'Redmi Note 14',brand:'Xiaomi',number:999,price:'S/ 999'}];
+const answer=message=>run({first:()=>({json:{body:{message,catalog}}})})[0].json.reply;
+assert.match(answer('Samsung hasta 1500 soles'),/Samsung A16/);
+assert.doesNotMatch(answer('Samsung hasta 1500 soles'),/A56|Redmi/);
+assert.match(answer('Celulares hasta 1000 soles'),/Redmi Note 14/);
+assert.match(answer('¿Cómo compro?'),/carrito/);
+assert.match(answer('¿Cómo pago?'),/No transfieras/);
+assert.match(answer('¿Cómo es el envío?'),/coordina/);
+assert.match(answer('Samsung hasta 100 soles'),/No encontré/);
+console.log('7 pruebas de lógica del chatbot: OK');

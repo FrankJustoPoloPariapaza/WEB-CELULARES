@@ -1,0 +1,41 @@
+<div class="retail-breadcrumb"><a href="{{ path('alezak_shop.store') }}">Inicio</a><span aria-hidden="true">›</span> Compra en línea <span aria-hidden="true">›</span> Celulares</div>
+<div class="retail-category-head">
+  <div><h1>Celulares y tecnología</h1><p>Encuentra tu próximo equipo por marca, memoria y presupuesto.</p></div>
+  <button type="button" class="retail-support" data-chat-open>¿Cuál me conviene? <span>Consulta al asistente</span></button>
+</div>
+<section class="az-catalog" id="catalogo">
+  <div class="az-section-heading"><div><h2>Explorar catálogo</h2></div><button type="button" class="az-outline" id="favorites-toggle" aria-pressed="false"><span aria-hidden="true">♡</span> Favoritos <span id="favorite-count">0</span></button></div>
+  <div class="az-brand-list" aria-label="Marcas de celulares">
+    <button type="button" data-brand-choice="" class="az-brand active" aria-pressed="true">Todas las marcas</button>
+    {% for brand in brands %}<button type="button" class="az-brand" data-brand-choice="{{ brand }}" aria-pressed="false">{{ brand }}</button>{% endfor %}
+  </div>
+  <div class="az-catalog-layout">
+    <aside class="az-filters" aria-label="Filtros del catálogo">
+      <div class="az-filter-heading"><strong>Filtros</strong><button type="button" id="reset-filters">Limpiar</button></div>
+      <label class="field-label" for="product-search">Buscar celular</label><input id="product-search" type="search" placeholder="Ej. Redmi, 256 GB">
+      <label class="field-label" for="brand-filter">Marca</label><select id="brand-filter"><option value="">Todas las marcas</option>{% for brand in brands %}<option value="{{ brand }}">{{ brand }}</option>{% endfor %}</select>
+      <label class="field-label" for="budget-filter">Precio máximo</label><select id="budget-filter"><option value="">Cualquier precio</option><option value="700">Hasta S/ 700</option><option value="1000">Hasta S/ 1,000</option><option value="1500">Hasta S/ 1,500</option><option value="2000">Hasta S/ 2,000</option><option value="3000">Hasta S/ 3,000</option></select>
+      <label class="field-label" for="memory-filter">Almacenamiento</label><select id="memory-filter"><option value="">Todas las capacidades</option><option value="128">128 GB</option><option value="256">256 GB</option><option value="512">512 GB</option></select><div class="az-filter-help"><strong>¿Necesitas orientación?</strong><p>Cuéntanos qué buscas y te ayudamos a elegir.</p><button type="button" class="az-outline" data-chat-open>Consultar asistente</button></div>
+    </aside>
+    <div class="az-results">
+      <div class="az-results-bar"><span id="product-count" aria-live="polite">{{ products|length }} productos</span><label class="az-sort" for="sort-products">Ordenar por <select id="sort-products"><option value="default">Recomendados</option><option value="low">Menor precio</option><option value="high">Mayor precio</option></select></label></div>
+      <div class="product-grid az-grid" id="product-grid">
+        {% for product in products %}
+        <article class="product-card az-product" data-key="{{ product.url }}" data-brand="{{ product.brand }}" data-search="{{ product.name }} {{ product.brand }} {{ product.specs }}" data-price="{{ product.number }}" data-index="{{ loop.index0 }}" data-name="{{ product.name }}" data-specs="{{ product.specs }}" data-formatted-price="{{ product.price }}" data-url="{{ product.url }}">
+          <div class="az-image-wrap">
+            <a class="product-image" href="{{ product.url }}" aria-label="Ver {{ product.name }}">{% if product.image %}<img src="{{ product.image }}" alt="{{ product.name }} (imagen ilustrativa)" loading="lazy"><span class="az-image-note">Imagen ilustrativa</span>{% else %}<div class="image-placeholder">Sin imagen</div>{% endif %}</a>
+            <button type="button" class="az-favorite" aria-label="Guardar {{ product.name }} en favoritos" aria-pressed="false" title="Favorito">♡</button>
+          </div>
+          <div class="product-info"><div class="brand-name">{{ product.brand }}</div><h3><a href="{{ product.url }}">{{ product.name }}</a></h3><p>{{ product.specs }}</p><div class="az-price">{{ product.price }}</div><div class="retail-card-actions"><a class="az-quick-buy az-open-buy" href="{{ product.buy_url }}" data-az-product="{{ product.id }}" data-az-name="{{ product.name }}" data-az-price="{{ product.price }}">Comprar ahora</a><a class="retail-details" href="{{ product.url }}">Ver ficha técnica <span aria-hidden="true">›</span></a></div><label class="az-compare-label"><input type="checkbox" class="az-compare-check"> Comparar equipo</label></div>
+        </article>
+        {% endfor %}
+      </div>
+      <div id="no-results" class="az-empty" hidden><strong>No encontramos celulares con esos filtros.</strong><p>Prueba otra marca o rango de precio.</p><button type="button" class="az-outline" id="reset-empty">Ver todos los celulares</button></div>
+    </div>
+  </div>
+</section>
+<section class="az-store-help" id="ayuda-compra"><h2>Información de compra</h2><div class="az-help-grid"><details><summary>¿Cómo realizo un pedido?</summary><p>Elige tu celular, completa los datos de prueba y agrégalo al carrito. Revisa el total y confirma el pedido sin registrarte.</p></details><details><summary>¿Qué formas de pago ofrecen?</summary><p>Tarjeta de crédito o débito en modo de demostración. No se efectúan cargos ni se solicitan datos bancarios reales.</p></details><details><summary>¿Cómo se coordina la entrega?</summary><p>Puedes elegir recojo o envío por coordinar. Esta tienda académica no despacha productos reales.</p></details></div></section>
+<div class="az-compare-bar" id="compare-bar" hidden><span id="compare-count" aria-live="polite">0 equipos seleccionados</span><button type="button" id="clear-compare">Limpiar</button><button type="button" class="az-primary" id="open-compare" disabled>Comparar</button></div>
+<dialog class="az-compare-dialog" id="compare-dialog"><div class="az-dialog-heading"><h2>Comparar celulares</h2><button type="button" id="close-compare" aria-label="Cerrar comparación">×</button></div><div id="compare-body" class="az-compare-body"></div></dialog>
+
+<dialog class="az-buy-dialog" id="az-buy-v6" aria-label="Completa tu compra"><div class="az-dialog-heading"><h2>Completa tu compra</h2><button type="button" id="az-buy-close" aria-label="Cerrar formulario">×</button></div><div class="az-buy-summary"><strong id="az-buy-name"></strong><b id="az-buy-price"></b></div>{{ quick_form }}</dialog>
